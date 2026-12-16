@@ -1,0 +1,1107 @@
+
+obj/bios.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+70010000 <reset>:
+70010000:	eaffffff 	b	70010004 <startup>
+
+70010004 <startup>:
+70010004:	e59f0544 	ldr	r0, [pc, #1348]	@ 70010550 <startup_end+0x4>
+70010008:	e59f1544 	ldr	r1, [pc, #1348]	@ 70010554 <startup_end+0x8>
+7001000c:	e3a02000 	mov	r2, #0
+
+70010010 <clear_bss>:
+70010010:	e1500001 	cmp	r0, r1
+70010014:	0a000001 	beq	70010020 <table_copy>
+70010018:	e4802004 	str	r2, [r0], #4
+7001001c:	eafffffb 	b	70010010 <clear_bss>
+
+70010020 <table_copy>:
+70010020:	e3a00000 	mov	r0, #0
+70010024:	e59f152c 	ldr	r1, [pc, #1324]	@ 70010558 <startup_end+0xc>
+70010028:	e59f252c 	ldr	r2, [pc, #1324]	@ 7001055c <startup_end+0x10>
+
+7001002c <table_loop>:
+7001002c:	e4913004 	ldr	r3, [r1], #4
+70010030:	e4803004 	str	r3, [r0], #4
+70010034:	e1510002 	cmp	r1, r2
+70010038:	1afffffb 	bne	7001002c <table_loop>
+
+7001003c <stck_load>:
+7001003c:	e321f0d2 	msr	CPSR_c, #210	@ 0xd2
+70010040:	e59fd518 	ldr	sp, [pc, #1304]	@ 70010560 <startup_end+0x14>
+70010044:	e321f0d1 	msr	CPSR_c, #209	@ 0xd1
+70010048:	e59fd514 	ldr	sp, [pc, #1300]	@ 70010564 <startup_end+0x18>
+7001004c:	e321f0df 	msr	CPSR_c, #223	@ 0xdf
+70010050:	e59fd510 	ldr	sp, [pc, #1296]	@ 70010568 <startup_end+0x1c>
+70010054:	e321f0d7 	msr	CPSR_c, #215	@ 0xd7
+70010058:	e59fd50c 	ldr	sp, [pc, #1292]	@ 7001056c <startup_end+0x20>
+7001005c:	e321f0db 	msr	CPSR_c, #219	@ 0xdb
+70010060:	e59fd508 	ldr	sp, [pc, #1288]	@ 70010570 <startup_end+0x24>
+70010064:	e321f0d3 	msr	CPSR_c, #211	@ 0xd3
+70010068:	e59fd504 	ldr	sp, [pc, #1284]	@ 70010574 <startup_end+0x28>
+
+7001006c <code_cpy>:
+7001006c:	e59f0504 	ldr	r0, [pc, #1284]	@ 70010578 <startup_end+0x2c>
+70010070:	e59f1504 	ldr	r1, [pc, #1284]	@ 7001057c <startup_end+0x30>
+70010074:	e59f2504 	ldr	r2, [pc, #1284]	@ 70010580 <startup_end+0x34>
+70010078:	e59fa504 	ldr	sl, [pc, #1284]	@ 70010584 <startup_end+0x38>
+7001007c:	e1a0e00f 	mov	lr, pc
+70010080:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+70010084:	e59f04fc 	ldr	r0, [pc, #1276]	@ 70010588 <startup_end+0x3c>
+70010088:	e59f14fc 	ldr	r1, [pc, #1276]	@ 7001058c <startup_end+0x40>
+7001008c:	e59f24fc 	ldr	r2, [pc, #1276]	@ 70010590 <startup_end+0x44>
+70010090:	e59fa4ec 	ldr	sl, [pc, #1260]	@ 70010584 <startup_end+0x38>
+70010094:	e1a0e00f 	mov	lr, pc
+70010098:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+7001009c:	e59f04f0 	ldr	r0, [pc, #1264]	@ 70010594 <startup_end+0x48>
+700100a0:	e59f14f0 	ldr	r1, [pc, #1264]	@ 70010598 <startup_end+0x4c>
+700100a4:	e59f24f0 	ldr	r2, [pc, #1264]	@ 7001059c <startup_end+0x50>
+700100a8:	e59fa4d4 	ldr	sl, [pc, #1236]	@ 70010584 <startup_end+0x38>
+700100ac:	e1a0e00f 	mov	lr, pc
+700100b0:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+700100b4:	e59f04e4 	ldr	r0, [pc, #1252]	@ 700105a0 <startup_end+0x54>
+700100b8:	e59f14e4 	ldr	r1, [pc, #1252]	@ 700105a4 <startup_end+0x58>
+700100bc:	e59f24e4 	ldr	r2, [pc, #1252]	@ 700105a8 <startup_end+0x5c>
+700100c0:	e59fa4bc 	ldr	sl, [pc, #1212]	@ 70010584 <startup_end+0x38>
+700100c4:	e1a0e00f 	mov	lr, pc
+700100c8:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+700100cc:	e59f04d8 	ldr	r0, [pc, #1240]	@ 700105ac <startup_end+0x60>
+700100d0:	e59f14d8 	ldr	r1, [pc, #1240]	@ 700105b0 <startup_end+0x64>
+700100d4:	e59f24d8 	ldr	r2, [pc, #1240]	@ 700105b4 <startup_end+0x68>
+700100d8:	e59fa4a4 	ldr	sl, [pc, #1188]	@ 70010584 <startup_end+0x38>
+700100dc:	e1a0e00f 	mov	lr, pc
+700100e0:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+700100e4:	e59f04cc 	ldr	r0, [pc, #1228]	@ 700105b8 <startup_end+0x6c>
+700100e8:	e59f14cc 	ldr	r1, [pc, #1228]	@ 700105bc <startup_end+0x70>
+700100ec:	e59f24cc 	ldr	r2, [pc, #1228]	@ 700105c0 <startup_end+0x74>
+700100f0:	e59fa48c 	ldr	sl, [pc, #1164]	@ 70010584 <startup_end+0x38>
+700100f4:	e1a0e00f 	mov	lr, pc
+700100f8:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+700100fc:	e59f04c0 	ldr	r0, [pc, #1216]	@ 700105c4 <startup_end+0x78>
+70010100:	e59f14c0 	ldr	r1, [pc, #1216]	@ 700105c8 <startup_end+0x7c>
+70010104:	e59f24c0 	ldr	r2, [pc, #1216]	@ 700105cc <startup_end+0x80>
+70010108:	e59fa474 	ldr	sl, [pc, #1140]	@ 70010584 <startup_end+0x38>
+7001010c:	e1a0e00f 	mov	lr, pc
+70010110:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+70010114:	e59f04b4 	ldr	r0, [pc, #1204]	@ 700105d0 <startup_end+0x84>
+70010118:	e59f14b4 	ldr	r1, [pc, #1204]	@ 700105d4 <startup_end+0x88>
+7001011c:	e59f24b4 	ldr	r2, [pc, #1204]	@ 700105d8 <startup_end+0x8c>
+70010120:	e59fa45c 	ldr	sl, [pc, #1116]	@ 70010584 <startup_end+0x38>
+70010124:	e1a0e00f 	mov	lr, pc
+70010128:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+7001012c:	e59f04a8 	ldr	r0, [pc, #1192]	@ 700105dc <startup_end+0x90>
+70010130:	e59f14a8 	ldr	r1, [pc, #1192]	@ 700105e0 <startup_end+0x94>
+70010134:	e59f24a8 	ldr	r2, [pc, #1192]	@ 700105e4 <startup_end+0x98>
+70010138:	e59fa444 	ldr	sl, [pc, #1092]	@ 70010584 <startup_end+0x38>
+7001013c:	e1a0e00f 	mov	lr, pc
+70010140:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+70010144:	e59f042c 	ldr	r0, [pc, #1068]	@ 70010578 <startup_end+0x2c>
+70010148:	e59f142c 	ldr	r1, [pc, #1068]	@ 7001057c <startup_end+0x30>
+7001014c:	e59f242c 	ldr	r2, [pc, #1068]	@ 70010580 <startup_end+0x34>
+70010150:	e59fa42c 	ldr	sl, [pc, #1068]	@ 70010584 <startup_end+0x38>
+70010154:	e1a0e00f 	mov	lr, pc
+70010158:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+7001015c:	e59fa484 	ldr	sl, [pc, #1156]	@ 700105e8 <startup_end+0x9c>
+70010160:	e1a0e00f 	mov	lr, pc
+70010164:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+70010168:	e59fa47c 	ldr	sl, [pc, #1148]	@ 700105ec <startup_end+0xa0>
+7001016c:	e1a0e00f 	mov	lr, pc
+70010170:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+70010174:	e3a00000 	mov	r0, #0
+70010178:	e59f1470 	ldr	r1, [pc, #1136]	@ 700105f0 <startup_end+0xa4>
+7001017c:	e59f2470 	ldr	r2, [pc, #1136]	@ 700105f4 <startup_end+0xa8>
+
+70010180 <clear_tables>:
+70010180:	e4810004 	str	r0, [r1], #4
+70010184:	e1510002 	cmp	r1, r2
+70010188:	1afffffc 	bne	70010180 <clear_tables>
+7001018c:	e59f0464 	ldr	r0, [pc, #1124]	@ 700105f8 <startup_end+0xac>
+70010190:	e59f1464 	ldr	r1, [pc, #1124]	@ 700105fc <startup_end+0xb0>
+70010194:	e59f2464 	ldr	r2, [pc, #1124]	@ 70010600 <startup_end+0xb4>
+70010198:	e59fa464 	ldr	sl, [pc, #1124]	@ 70010604 <startup_end+0xb8>
+7001019c:	e1a0e00f 	mov	lr, pc
+700101a0:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+700101a4:	e59f044c 	ldr	r0, [pc, #1100]	@ 700105f8 <startup_end+0xac>
+700101a8:	e3a0141e 	mov	r1, #503316480	@ 0x1e000000
+700101ac:	e3a0241e 	mov	r2, #503316480	@ 0x1e000000
+700101b0:	e59fa44c 	ldr	sl, [pc, #1100]	@ 70010604 <startup_end+0xb8>
+700101b4:	e1a0e00f 	mov	lr, pc
+700101b8:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+700101bc:	e59f0434 	ldr	r0, [pc, #1076]	@ 700105f8 <startup_end+0xac>
+700101c0:	e59f1440 	ldr	r1, [pc, #1088]	@ 70010608 <startup_end+0xbc>
+700101c4:	e59f243c 	ldr	r2, [pc, #1084]	@ 70010608 <startup_end+0xbc>
+700101c8:	e59fa434 	ldr	sl, [pc, #1076]	@ 70010604 <startup_end+0xb8>
+700101cc:	e1a0e00f 	mov	lr, pc
+700101d0:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+700101d4:	e59f041c 	ldr	r0, [pc, #1052]	@ 700105f8 <startup_end+0xac>
+700101d8:	e59f142c 	ldr	r1, [pc, #1068]	@ 7001060c <startup_end+0xc0>
+700101dc:	e59f2428 	ldr	r2, [pc, #1064]	@ 7001060c <startup_end+0xc0>
+700101e0:	e59fa41c 	ldr	sl, [pc, #1052]	@ 70010604 <startup_end+0xb8>
+700101e4:	e1a0e00f 	mov	lr, pc
+700101e8:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+700101ec:	e59f0404 	ldr	r0, [pc, #1028]	@ 700105f8 <startup_end+0xac>
+700101f0:	e59f1390 	ldr	r1, [pc, #912]	@ 70010588 <startup_end+0x3c>
+700101f4:	e59f2414 	ldr	r2, [pc, #1044]	@ 70010610 <startup_end+0xc4>
+700101f8:	e59fa404 	ldr	sl, [pc, #1028]	@ 70010604 <startup_end+0xb8>
+700101fc:	e1a0e00f 	mov	lr, pc
+70010200:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+70010204:	e59f03ec 	ldr	r0, [pc, #1004]	@ 700105f8 <startup_end+0xac>
+70010208:	e59f1384 	ldr	r1, [pc, #900]	@ 70010594 <startup_end+0x48>
+7001020c:	e59f2400 	ldr	r2, [pc, #1024]	@ 70010614 <startup_end+0xc8>
+70010210:	e59fa3ec 	ldr	sl, [pc, #1004]	@ 70010604 <startup_end+0xb8>
+70010214:	e1a0e00f 	mov	lr, pc
+70010218:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+7001021c:	e59f03d4 	ldr	r0, [pc, #980]	@ 700105f8 <startup_end+0xac>
+70010220:	e59f13f0 	ldr	r1, [pc, #1008]	@ 70010618 <startup_end+0xcc>
+70010224:	e59f23f0 	ldr	r2, [pc, #1008]	@ 7001061c <startup_end+0xd0>
+70010228:	e59fa3d4 	ldr	sl, [pc, #980]	@ 70010604 <startup_end+0xb8>
+7001022c:	e1a0e00f 	mov	lr, pc
+70010230:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+70010234:	e59f03bc 	ldr	r0, [pc, #956]	@ 700105f8 <startup_end+0xac>
+70010238:	e59f1360 	ldr	r1, [pc, #864]	@ 700105a0 <startup_end+0x54>
+7001023c:	e59f23dc 	ldr	r2, [pc, #988]	@ 70010620 <startup_end+0xd4>
+70010240:	e59fa3bc 	ldr	sl, [pc, #956]	@ 70010604 <startup_end+0xb8>
+70010244:	e1a0e00f 	mov	lr, pc
+70010248:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+7001024c:	e59f03a4 	ldr	r0, [pc, #932]	@ 700105f8 <startup_end+0xac>
+70010250:	e59f1354 	ldr	r1, [pc, #852]	@ 700105ac <startup_end+0x60>
+70010254:	e59f23c8 	ldr	r2, [pc, #968]	@ 70010624 <startup_end+0xd8>
+70010258:	e59fa3a4 	ldr	sl, [pc, #932]	@ 70010604 <startup_end+0xb8>
+7001025c:	e1a0e00f 	mov	lr, pc
+70010260:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+70010264:	e59f038c 	ldr	r0, [pc, #908]	@ 700105f8 <startup_end+0xac>
+70010268:	e59f1348 	ldr	r1, [pc, #840]	@ 700105b8 <startup_end+0x6c>
+7001026c:	e59f23b4 	ldr	r2, [pc, #948]	@ 70010628 <startup_end+0xdc>
+70010270:	e59fa38c 	ldr	sl, [pc, #908]	@ 70010604 <startup_end+0xb8>
+70010274:	e1a0e00f 	mov	lr, pc
+70010278:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+7001027c:	e59f0374 	ldr	r0, [pc, #884]	@ 700105f8 <startup_end+0xac>
+70010280:	e59f13a4 	ldr	r1, [pc, #932]	@ 7001062c <startup_end+0xe0>
+70010284:	e59f23a4 	ldr	r2, [pc, #932]	@ 70010630 <startup_end+0xe4>
+70010288:	e59fa374 	ldr	sl, [pc, #884]	@ 70010604 <startup_end+0xb8>
+7001028c:	e1a0e00f 	mov	lr, pc
+70010290:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+70010294:	e59f035c 	ldr	r0, [pc, #860]	@ 700105f8 <startup_end+0xac>
+70010298:	e59f1394 	ldr	r1, [pc, #916]	@ 70010634 <startup_end+0xe8>
+7001029c:	e59f2394 	ldr	r2, [pc, #916]	@ 70010638 <startup_end+0xec>
+700102a0:	e59fa35c 	ldr	sl, [pc, #860]	@ 70010604 <startup_end+0xb8>
+700102a4:	e1a0e00f 	mov	lr, pc
+700102a8:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+700102ac:	e59f0388 	ldr	r0, [pc, #904]	@ 7001063c <startup_end+0xf0>
+700102b0:	e59f1344 	ldr	r1, [pc, #836]	@ 700105fc <startup_end+0xb0>
+700102b4:	e59f2344 	ldr	r2, [pc, #836]	@ 70010600 <startup_end+0xb4>
+700102b8:	e59fa344 	ldr	sl, [pc, #836]	@ 70010604 <startup_end+0xb8>
+700102bc:	e1a0e00f 	mov	lr, pc
+700102c0:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+700102c4:	e59f0370 	ldr	r0, [pc, #880]	@ 7001063c <startup_end+0xf0>
+700102c8:	e3a0141e 	mov	r1, #503316480	@ 0x1e000000
+700102cc:	e3a0241e 	mov	r2, #503316480	@ 0x1e000000
+700102d0:	e59fa32c 	ldr	sl, [pc, #812]	@ 70010604 <startup_end+0xb8>
+700102d4:	e1a0e00f 	mov	lr, pc
+700102d8:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+700102dc:	e59f0358 	ldr	r0, [pc, #856]	@ 7001063c <startup_end+0xf0>
+700102e0:	e59f1320 	ldr	r1, [pc, #800]	@ 70010608 <startup_end+0xbc>
+700102e4:	e59f231c 	ldr	r2, [pc, #796]	@ 70010608 <startup_end+0xbc>
+700102e8:	e59fa314 	ldr	sl, [pc, #788]	@ 70010604 <startup_end+0xb8>
+700102ec:	e1a0e00f 	mov	lr, pc
+700102f0:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+700102f4:	e59f0340 	ldr	r0, [pc, #832]	@ 7001063c <startup_end+0xf0>
+700102f8:	e59f130c 	ldr	r1, [pc, #780]	@ 7001060c <startup_end+0xc0>
+700102fc:	e59f2308 	ldr	r2, [pc, #776]	@ 7001060c <startup_end+0xc0>
+70010300:	e59fa2fc 	ldr	sl, [pc, #764]	@ 70010604 <startup_end+0xb8>
+70010304:	e1a0e00f 	mov	lr, pc
+70010308:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+7001030c:	e59f0328 	ldr	r0, [pc, #808]	@ 7001063c <startup_end+0xf0>
+70010310:	e59f1270 	ldr	r1, [pc, #624]	@ 70010588 <startup_end+0x3c>
+70010314:	e59f22f4 	ldr	r2, [pc, #756]	@ 70010610 <startup_end+0xc4>
+70010318:	e59fa2e4 	ldr	sl, [pc, #740]	@ 70010604 <startup_end+0xb8>
+7001031c:	e1a0e00f 	mov	lr, pc
+70010320:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+70010324:	e59f0310 	ldr	r0, [pc, #784]	@ 7001063c <startup_end+0xf0>
+70010328:	e59f1264 	ldr	r1, [pc, #612]	@ 70010594 <startup_end+0x48>
+7001032c:	e59f22e0 	ldr	r2, [pc, #736]	@ 70010614 <startup_end+0xc8>
+70010330:	e59fa2cc 	ldr	sl, [pc, #716]	@ 70010604 <startup_end+0xb8>
+70010334:	e1a0e00f 	mov	lr, pc
+70010338:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+7001033c:	e59f02f8 	ldr	r0, [pc, #760]	@ 7001063c <startup_end+0xf0>
+70010340:	e59f12d0 	ldr	r1, [pc, #720]	@ 70010618 <startup_end+0xcc>
+70010344:	e59f22d0 	ldr	r2, [pc, #720]	@ 7001061c <startup_end+0xd0>
+70010348:	e59fa2b4 	ldr	sl, [pc, #692]	@ 70010604 <startup_end+0xb8>
+7001034c:	e1a0e00f 	mov	lr, pc
+70010350:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+70010354:	e59f02e0 	ldr	r0, [pc, #736]	@ 7001063c <startup_end+0xf0>
+70010358:	e59f1264 	ldr	r1, [pc, #612]	@ 700105c4 <startup_end+0x78>
+7001035c:	e59f22dc 	ldr	r2, [pc, #732]	@ 70010640 <startup_end+0xf4>
+70010360:	e59fa29c 	ldr	sl, [pc, #668]	@ 70010604 <startup_end+0xb8>
+70010364:	e1a0e00f 	mov	lr, pc
+70010368:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+7001036c:	e59f02c8 	ldr	r0, [pc, #712]	@ 7001063c <startup_end+0xf0>
+70010370:	e59f1258 	ldr	r1, [pc, #600]	@ 700105d0 <startup_end+0x84>
+70010374:	e59f22c8 	ldr	r2, [pc, #712]	@ 70010644 <startup_end+0xf8>
+70010378:	e59fa284 	ldr	sl, [pc, #644]	@ 70010604 <startup_end+0xb8>
+7001037c:	e1a0e00f 	mov	lr, pc
+70010380:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+70010384:	e59f02b0 	ldr	r0, [pc, #688]	@ 7001063c <startup_end+0xf0>
+70010388:	e59f124c 	ldr	r1, [pc, #588]	@ 700105dc <startup_end+0x90>
+7001038c:	e59f22b4 	ldr	r2, [pc, #692]	@ 70010648 <startup_end+0xfc>
+70010390:	e59fa26c 	ldr	sl, [pc, #620]	@ 70010604 <startup_end+0xb8>
+70010394:	e1a0e00f 	mov	lr, pc
+70010398:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+7001039c:	e59f0298 	ldr	r0, [pc, #664]	@ 7001063c <startup_end+0xf0>
+700103a0:	e59f12a4 	ldr	r1, [pc, #676]	@ 7001064c <startup_end+0x100>
+700103a4:	e59f22a4 	ldr	r2, [pc, #676]	@ 70010650 <startup_end+0x104>
+700103a8:	e59fa254 	ldr	sl, [pc, #596]	@ 70010604 <startup_end+0xb8>
+700103ac:	e1a0e00f 	mov	lr, pc
+700103b0:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+700103b4:	e59f0280 	ldr	r0, [pc, #640]	@ 7001063c <startup_end+0xf0>
+700103b8:	e59f1294 	ldr	r1, [pc, #660]	@ 70010654 <startup_end+0x108>
+700103bc:	e59f2294 	ldr	r2, [pc, #660]	@ 70010658 <startup_end+0x10c>
+700103c0:	e59fa23c 	ldr	sl, [pc, #572]	@ 70010604 <startup_end+0xb8>
+700103c4:	e1a0e00f 	mov	lr, pc
+700103c8:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+700103cc:	e59f021c 	ldr	r0, [pc, #540]	@ 700105f0 <startup_end+0xa4>
+700103d0:	e59f1224 	ldr	r1, [pc, #548]	@ 700105fc <startup_end+0xb0>
+700103d4:	e59f2224 	ldr	r2, [pc, #548]	@ 70010600 <startup_end+0xb4>
+700103d8:	e59fa224 	ldr	sl, [pc, #548]	@ 70010604 <startup_end+0xb8>
+700103dc:	e1a0e00f 	mov	lr, pc
+700103e0:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+700103e4:	e59f0204 	ldr	r0, [pc, #516]	@ 700105f0 <startup_end+0xa4>
+700103e8:	e3a0141e 	mov	r1, #503316480	@ 0x1e000000
+700103ec:	e3a0241e 	mov	r2, #503316480	@ 0x1e000000
+700103f0:	e59fa20c 	ldr	sl, [pc, #524]	@ 70010604 <startup_end+0xb8>
+700103f4:	e1a0e00f 	mov	lr, pc
+700103f8:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+700103fc:	e59f01ec 	ldr	r0, [pc, #492]	@ 700105f0 <startup_end+0xa4>
+70010400:	e59f1200 	ldr	r1, [pc, #512]	@ 70010608 <startup_end+0xbc>
+70010404:	e59f21fc 	ldr	r2, [pc, #508]	@ 70010608 <startup_end+0xbc>
+70010408:	e59fa1f4 	ldr	sl, [pc, #500]	@ 70010604 <startup_end+0xb8>
+7001040c:	e1a0e00f 	mov	lr, pc
+70010410:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+70010414:	e59f01d4 	ldr	r0, [pc, #468]	@ 700105f0 <startup_end+0xa4>
+70010418:	e59f11ec 	ldr	r1, [pc, #492]	@ 7001060c <startup_end+0xc0>
+7001041c:	e59f21e8 	ldr	r2, [pc, #488]	@ 7001060c <startup_end+0xc0>
+70010420:	e59fa1dc 	ldr	sl, [pc, #476]	@ 70010604 <startup_end+0xb8>
+70010424:	e1a0e00f 	mov	lr, pc
+70010428:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+7001042c:	e59f01bc 	ldr	r0, [pc, #444]	@ 700105f0 <startup_end+0xa4>
+70010430:	e59f1150 	ldr	r1, [pc, #336]	@ 70010588 <startup_end+0x3c>
+70010434:	e59f21d4 	ldr	r2, [pc, #468]	@ 70010610 <startup_end+0xc4>
+70010438:	e59fa1c4 	ldr	sl, [pc, #452]	@ 70010604 <startup_end+0xb8>
+7001043c:	e1a0e00f 	mov	lr, pc
+70010440:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+70010444:	e59f01a4 	ldr	r0, [pc, #420]	@ 700105f0 <startup_end+0xa4>
+70010448:	e59f1144 	ldr	r1, [pc, #324]	@ 70010594 <startup_end+0x48>
+7001044c:	e59f21c0 	ldr	r2, [pc, #448]	@ 70010614 <startup_end+0xc8>
+70010450:	e59fa1ac 	ldr	sl, [pc, #428]	@ 70010604 <startup_end+0xb8>
+70010454:	e1a0e00f 	mov	lr, pc
+70010458:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+7001045c:	e59f018c 	ldr	r0, [pc, #396]	@ 700105f0 <startup_end+0xa4>
+70010460:	e59f11f4 	ldr	r1, [pc, #500]	@ 7001065c <startup_end+0x110>
+70010464:	e59f21f4 	ldr	r2, [pc, #500]	@ 70010660 <startup_end+0x114>
+70010468:	e59fa194 	ldr	sl, [pc, #404]	@ 70010604 <startup_end+0xb8>
+7001046c:	e1a0e00f 	mov	lr, pc
+70010470:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+70010474:	e59f0174 	ldr	r0, [pc, #372]	@ 700105f0 <startup_end+0xa4>
+70010478:	e59f1198 	ldr	r1, [pc, #408]	@ 70010618 <startup_end+0xcc>
+7001047c:	e59f2198 	ldr	r2, [pc, #408]	@ 7001061c <startup_end+0xd0>
+70010480:	e59fa17c 	ldr	sl, [pc, #380]	@ 70010604 <startup_end+0xb8>
+70010484:	e1a0e00f 	mov	lr, pc
+70010488:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+7001048c:	e59f015c 	ldr	r0, [pc, #348]	@ 700105f0 <startup_end+0xa4>
+70010490:	e59f10e0 	ldr	r1, [pc, #224]	@ 70010578 <startup_end+0x2c>
+70010494:	e59f21c8 	ldr	r2, [pc, #456]	@ 70010664 <startup_end+0x118>
+70010498:	e59fa164 	ldr	sl, [pc, #356]	@ 70010604 <startup_end+0xb8>
+7001049c:	e1a0e00f 	mov	lr, pc
+700104a0:	e12fff1a 	msr	SP_hyp, sl, lsl pc
+
+700104a4 <task_preload>:
+700104a4:	e59fa1bc 	ldr	sl, [pc, #444]	@ 70010668 <startup_end+0x11c>
+700104a8:	e28aa53e 	add	sl, sl, #260046848	@ 0xf800000
+700104ac:	e59fb16c 	ldr	fp, [pc, #364]	@ 70010620 <startup_end+0xd4>
+700104b0:	e3a00000 	mov	r0, #0
+700104b4:	e3a01000 	mov	r1, #0
+700104b8:	e3a02000 	mov	r2, #0
+700104bc:	e3a03000 	mov	r3, #0
+700104c0:	e92a0801 	stmdb	sl!, {r0, fp}
+700104c4:	e92a000f 	stmdb	sl!, {r0, r1, r2, r3}
+700104c8:	e92a000f 	stmdb	sl!, {r0, r1, r2, r3}
+700104cc:	e92a000f 	stmdb	sl!, {r0, r1, r2, r3}
+700104d0:	e24ab53e 	sub	fp, sl, #260046848	@ 0xf800000
+700104d4:	e10f0000 	mrs	r0, CPSR
+700104d8:	e3c00080 	bic	r0, r0, #128	@ 0x80
+700104dc:	e92a0001 	stmdb	sl!, {r0}
+700104e0:	e92a0800 	stmdb	sl!, {fp}
+700104e4:	e59fa180 	ldr	sl, [pc, #384]	@ 7001066c <startup_end+0x120>
+700104e8:	e28aa53e 	add	sl, sl, #260046848	@ 0xf800000
+700104ec:	e59fb14c 	ldr	fp, [pc, #332]	@ 70010640 <startup_end+0xf4>
+700104f0:	e3a00000 	mov	r0, #0
+700104f4:	e3a01000 	mov	r1, #0
+700104f8:	e3a02000 	mov	r2, #0
+700104fc:	e3a03000 	mov	r3, #0
+70010500:	e92a0801 	stmdb	sl!, {r0, fp}
+70010504:	e92a000f 	stmdb	sl!, {r0, r1, r2, r3}
+70010508:	e92a000f 	stmdb	sl!, {r0, r1, r2, r3}
+7001050c:	e92a000f 	stmdb	sl!, {r0, r1, r2, r3}
+70010510:	e24ab53e 	sub	fp, sl, #260046848	@ 0xf800000
+70010514:	e10f0000 	mrs	r0, CPSR
+70010518:	e3c00080 	bic	r0, r0, #128	@ 0x80
+7001051c:	e92a0001 	stmdb	sl!, {r0}
+70010520:	e92a0800 	stmdb	sl!, {fp}
+70010524:	e59f00c4 	ldr	r0, [pc, #196]	@ 700105f0 <startup_end+0xa4>
+70010528:	ee020f10 	mcr	15, 0, r0, cr2, cr0, {0}
+7001052c:	e59f013c 	ldr	r0, [pc, #316]	@ 70010670 <startup_end+0x124>
+70010530:	ee030f10 	mcr	15, 0, r0, cr3, cr0, {0}
+
+70010534 <pag_start>:
+70010534:	ee111f10 	mrc	15, 0, r1, cr1, cr0, {0}
+70010538:	e3811001 	orr	r1, r1, #1
+7001053c:	ee011f10 	mcr	15, 0, r1, cr1, cr0, {0}
+70010540:	e10f0000 	mrs	r0, CPSR
+70010544:	e3c00080 	bic	r0, r0, #128	@ 0x80
+70010548:	e121f000 	msr	CPSR_c, r0
+
+7001054c <startup_end>:
+7001054c:	ea3d3eab 	b	70f60000 <IDLE>
+70010550:	70010a38 	andvc	r0, r1, r8, lsr sl
+70010554:	70010a38 	andvc	r0, r1, r8, lsr sl
+70010558:	70010824 	andvc	r0, r1, r4, lsr #16
+7001055c:	70010864 	andvc	r0, r1, r4, ror #16
+70010560:	70020080 	andvc	r0, r2, r0, lsl #1
+70010564:	70020100 	andvc	r0, r2, r0, lsl #2
+70010568:	70021280 	andvc	r1, r2, r0, lsl #5
+7001056c:	70020200 	andvc	r0, r2, r0, lsl #4
+70010570:	70020280 	andvc	r0, r2, r0, lsl #5
+70010574:	70020180 	andvc	r0, r2, r0, lsl #3
+70010578:	80760000 	rsbshi	r0, r6, r0
+7001057c:	70010eb4 			@ <UNDEFINED> instruction: 0x70010eb4
+70010580:	00000064 	andeq	r0, r0, r4, rrx
+70010584:	700106a4 	andvc	r0, r1, r4, lsr #13
+70010588:	70030000 	andvc	r0, r3, r0
+7001058c:	70010a38 	andvc	r0, r1, r8, lsr sl
+70010590:	00000348 	andeq	r0, r0, r8, asr #6
+70010594:	70031000 	andvc	r1, r3, r0
+70010598:	70010d80 	andvc	r0, r1, r0, lsl #27
+7001059c:	00000004 	andeq	r0, r0, r4
+700105a0:	80750000 	rsbshi	r0, r5, r0
+700105a4:	70010d84 	andvc	r0, r1, r4, lsl #27
+700105a8:	00000098 	muleq	r0, r8, r0
+700105ac:	80753000 	rsbshi	r3, r5, r0
+700105b0:	70010e1c 	andvc	r0, r1, ip, lsl lr
+700105b4:	00000000 	andeq	r0, r0, r0
+700105b8:	80751000 	rsbshi	r1, r5, r0
+700105bc:	70010e1c 	andvc	r0, r1, ip, lsl lr
+700105c0:	00000000 	andeq	r0, r0, r0
+700105c4:	80740000 	rsbshi	r0, r4, r0
+700105c8:	70010e1c 	andvc	r0, r1, ip, lsl lr
+700105cc:	00000098 	muleq	r0, r8, r0
+700105d0:	80743000 	rsbshi	r3, r4, r0
+700105d4:	70010eb4 			@ <UNDEFINED> instruction: 0x70010eb4
+700105d8:	00000000 	andeq	r0, r0, r0
+700105dc:	80741000 	rsbshi	r1, r4, r0
+700105e0:	70010eb4 			@ <UNDEFINED> instruction: 0x70010eb4
+700105e4:	00000000 	andeq	r0, r0, r0
+700105e8:	70010674 	andvc	r0, r1, r4, ror r6
+700105ec:	700107e4 	andvc	r0, r1, r4, ror #15
+700105f0:	70430000 	subvc	r0, r3, r0
+700105f4:	71030000 	mrsvc	r0, (UNDEF: 3)
+700105f8:	70830000 	addvc	r0, r3, r0
+	...
+70010604:	7001074c 	andvc	r0, r1, ip, asr #14
+70010608:	1e001000 	cdpne	0, 0, cr1, cr0, cr0, {0}
+7001060c:	10011000 	andne	r1, r1, r0
+70010610:	70030000 	andvc	r0, r3, r0
+70010614:	70031000 	andvc	r1, r3, r0
+70010618:	70010000 	andvc	r0, r1, r0
+7001061c:	70010000 	andvc	r0, r1, r0
+70010620:	70f50000 	rscsvc	r0, r5, r0
+70010624:	70f53000 	rscsvc	r3, r5, r0
+70010628:	70f51000 	rscsvc	r1, r5, r0
+7001062c:	80752000 	rsbshi	r2, r5, r0
+70010630:	70f52000 	rscsvc	r2, r5, r0
+70010634:	80000000 	andhi	r0, r0, r0
+70010638:	70a00000 	adcvc	r0, r0, r0
+7001063c:	70c30000 	sbcvc	r0, r3, r0
+70010640:	70f40000 	rscsvc	r0, r4, r0
+70010644:	70f43000 	rscsvc	r3, r4, r0
+70010648:	70f41000 	rscsvc	r1, r4, r0
+7001064c:	80742000 	rsbshi	r2, r4, r0
+70010650:	70f42000 	rscsvc	r2, r4, r0
+70010654:	80010000 	andhi	r0, r1, r0
+70010658:	70a10000 	adcvc	r0, r1, r0
+7001065c:	70020000 	andvc	r0, r2, r0
+70010660:	70020000 	andvc	r0, r2, r0
+70010664:	70f60000 	rscsvc	r0, r6, r0
+70010668:	70f52080 	rscsvc	r2, r5, r0, lsl #1
+7001066c:	70f42080 	rscsvc	r2, r4, r0, lsl #1
+70010670:	55555555 	ldrbpl	r5, [r5, #-1365]	@ 0xfffffaab
+
+70010674 <gic_init>:
+70010674:	e3a03a01 	mov	r3, #4096	@ 0x1000
+70010678:	e3413e00 	cmp	r1, #0, 28
+7001067c:	e3a0041e 	mov	r0, #503316480	@ 0x1e000000
+70010680:	e3a020f0 	mov	r2, #240	@ 0xf0
+70010684:	e5802004 	str	r2, [r0, #4]
+70010688:	e3a01001 	mov	r1, #1
+7001068c:	e5932104 	ldr	r2, [r3, #260]	@ 0x104
+70010690:	e3822010 	orr	r2, r2, #16
+70010694:	e5832104 	str	r2, [r3, #260]	@ 0x104
+70010698:	e5801000 	str	r1, [r0]
+7001069c:	e5831000 	str	r1, [r3]
+700106a0:	e12fff1e 	msr	SP_hyp, lr, lsl pc
+
+700106a4 <td3_memcopy>:
+700106a4:	e3520000 	cmp	r2, #0
+700106a8:	e92d40f0 	push	{r4, r5, r6, r7, lr}
+700106ac:	e1a04000 	mov	r4, r0
+700106b0:	0a00001b 	beq	70010724 <td3_memcopy+0x80>
+700106b4:	e2426001 	sub	r6, r2, #1
+700106b8:	e3560005 	cmp	r6, #5
+700106bc:	9a00001a 	bls	7001072c <td3_memcopy+0x88>
+700106c0:	e0403001 	sub	r3, r0, r1
+700106c4:	e1a0c000 	mov	ip, r0
+700106c8:	e2433001 	sub	r3, r3, #1
+700106cc:	e3530002 	cmp	r3, #2
+700106d0:	e1a03001 	mov	r3, r1
+700106d4:	9a000014 	bls	7001072c <td3_memcopy+0x88>
+700106d8:	e3c25003 	bic	r5, r2, #3
+700106dc:	e1a07122 	lsr	r7, r2, #2
+700106e0:	e0810005 	add	r0, r1, r5
+700106e4:	e493e004 	ldr	lr, [r3], #4
+700106e8:	e1530000 	cmp	r3, r0
+700106ec:	e48ce004 	str	lr, [ip], #4
+700106f0:	1afffffb 	bne	700106e4 <td3_memcopy+0x40>
+700106f4:	e1520005 	cmp	r2, r5
+700106f8:	0a000009 	beq	70010724 <td3_memcopy+0x80>
+700106fc:	e7d12107 	ldrb	r2, [r1, r7, lsl #2]
+70010700:	e0566005 	subs	r6, r6, r5
+70010704:	e0845005 	add	r5, r4, r5
+70010708:	e7c42107 	strb	r2, [r4, r7, lsl #2]
+7001070c:	0a000004 	beq	70010724 <td3_memcopy+0x80>
+70010710:	e5d32001 	ldrb	r2, [r3, #1]
+70010714:	e3560001 	cmp	r6, #1
+70010718:	e5c52001 	strb	r2, [r5, #1]
+7001071c:	15d33002 	ldrbne	r3, [r3, #2]
+70010720:	15c53002 	strbne	r3, [r5, #2]
+70010724:	e1a00004 	mov	r0, r4
+70010728:	e8bd80f0 	pop	{r4, r5, r6, r7, pc}
+7001072c:	e2443001 	sub	r3, r4, #1
+70010730:	e0812002 	add	r2, r1, r2
+70010734:	e4d10001 	ldrb	r0, [r1], #1
+70010738:	e1520001 	cmp	r2, r1
+7001073c:	e5e30001 	strb	r0, [r3, #1]!
+70010740:	1afffffb 	bne	70010734 <td3_memcopy+0x90>
+70010744:	e1a00004 	mov	r0, r4
+70010748:	e8bd80f0 	pop	{r4, r5, r6, r7, pc}
+
+7001074c <MMU_NewPage>:
+7001074c:	e92d4030 	push	{r4, r5, lr}
+70010750:	e1a0ea22 	lsr	lr, r2, #20
+70010754:	e7e72652 			@ <UNDEFINED> instruction: 0xe7e72652
+70010758:	e790310e 	ldr	r3, [r0, lr, lsl #2]
+7001075c:	e3530000 	cmp	r3, #0
+70010760:	0a000007 	beq	70010784 <MMU_NewPage+0x38>
+70010764:	e1a02102 	lsl	r2, r2, #2
+70010768:	e2422001 	sub	r2, r2, #1
+7001076c:	e7920003 	ldr	r0, [r2, r3]
+70010770:	e3500000 	cmp	r0, #0
+70010774:	1a000019 	bne	700107e0 <MMU_NewPage+0x94>
+70010778:	e3811032 	orr	r1, r1, #50	@ 0x32
+7001077c:	e7821003 	str	r1, [r2, r3]
+70010780:	e8bd8030 	pop	{r4, r5, pc}
+70010784:	e2804901 	add	r4, r0, #16384	@ 0x4000
+70010788:	e794c102 	ldr	ip, [r4, r2, lsl #2]
+7001078c:	e1a02102 	lsl	r2, r2, #2
+70010790:	e0844002 	add	r4, r4, r2
+70010794:	e35c0000 	cmp	ip, #0
+70010798:	0a00000e 	beq	700107d8 <MMU_NewPage+0x8c>
+7001079c:	e282c901 	add	ip, r2, #16384	@ 0x4000
+700107a0:	e2833001 	add	r3, r3, #1
+700107a4:	e6ef2073 			@ <UNDEFINED> instruction: 0xe6ef2073
+700107a8:	e1a03002 	mov	r3, r2
+700107ac:	e0802502 	add	r2, r0, r2, lsl #10
+700107b0:	e082400c 	add	r4, r2, ip
+700107b4:	e792500c 	ldr	r5, [r2, ip]
+700107b8:	e3550000 	cmp	r5, #0
+700107bc:	1afffff7 	bne	700107a0 <MMU_NewPage+0x54>
+700107c0:	e2822901 	add	r2, r2, #16384	@ 0x4000
+700107c4:	e3811032 	orr	r1, r1, #50	@ 0x32
+700107c8:	e2822001 	add	r2, r2, #1
+700107cc:	e780210e 	str	r2, [r0, lr, lsl #2]
+700107d0:	e5841000 	str	r1, [r4]
+700107d4:	e8bd8030 	pop	{r4, r5, pc}
+700107d8:	e1a02000 	mov	r2, r0
+700107dc:	eafffff7 	b	700107c0 <MMU_NewPage+0x74>
+700107e0:	eafffffe 	b	700107e0 <MMU_NewPage+0x94>
+
+700107e4 <timer_init>:
+700107e4:	e3a03a01 	mov	r3, #4096	@ 0x1000
+700107e8:	e3413001 	cmp	r1, #1
+700107ec:	e3a02002 	mov	r2, #2
+700107f0:	e3a01c01 	mov	r1, #256	@ 0x100
+700107f4:	e5831000 	str	r1, [r3]
+700107f8:	e5832008 	str	r2, [r3, #8]
+700107fc:	e5932008 	ldr	r2, [r3, #8]
+70010800:	e3822040 	orr	r2, r2, #64	@ 0x40
+70010804:	e5832008 	str	r2, [r3, #8]
+70010808:	e5932008 	ldr	r2, [r3, #8]
+7001080c:	e3822020 	orr	r2, r2, #32
+70010810:	e5832008 	str	r2, [r3, #8]
+70010814:	e5932008 	ldr	r2, [r3, #8]
+70010818:	e3822080 	orr	r2, r2, #128	@ 0x80
+7001081c:	e5832008 	str	r2, [r3, #8]
+70010820:	e12fff1e 	msr	SP_hyp, lr, lsl pc
+
+70010824 <reset_vector_code>:
+70010824:	e59ff018 	ldr	pc, [pc, #24]	@ 70010844 <addr_reset>
+70010828:	e59ff018 	ldr	pc, [pc, #24]	@ 70010848 <addr_UND_Handler>
+7001082c:	e59ff018 	ldr	pc, [pc, #24]	@ 7001084c <addr_SVC_Handler>
+70010830:	e59ff018 	ldr	pc, [pc, #24]	@ 70010850 <addr_PREF_Handler>
+70010834:	e59ff018 	ldr	pc, [pc, #24]	@ 70010854 <addr_ABT_Handler>
+70010838:	e59ff018 	ldr	pc, [pc, #24]	@ 70010858 <addr_IDLE>
+7001083c:	e59ff018 	ldr	pc, [pc, #24]	@ 7001085c <addr_IRQ_Handler>
+70010840:	e59ff018 	ldr	pc, [pc, #24]	@ 70010860 <addr_FIQ_Handler>
+
+70010844 <addr_reset>:
+70010844:	70010000 	andvc	r0, r1, r0
+
+70010848 <addr_UND_Handler>:
+70010848:	70030000 	andvc	r0, r3, r0
+
+7001084c <addr_SVC_Handler>:
+7001084c:	7003000c 	andvc	r0, r3, ip
+
+70010850 <addr_PREF_Handler>:
+70010850:	70030018 	andvc	r0, r3, r8, lsl r0
+
+70010854 <addr_ABT_Handler>:
+70010854:	70030024 	andvc	r0, r3, r4, lsr #32
+
+70010858 <addr_IDLE>:
+70010858:	70f60000 	rscsvc	r0, r6, r0
+
+7001085c <addr_IRQ_Handler>:
+7001085c:	70030030 	andvc	r0, r3, r0, lsr r0
+
+70010860 <addr_FIQ_Handler>:
+70010860:	7003004c 	andvc	r0, r3, ip, asr #32
+
+Disassembly of section .data:
+
+70010864 <.data>:
+70010864:	3a434347 	bcc	710e1588 <SYSTABLES_END_PHY+0xb1588>
+70010868:	4e472820 	cdpmi	8, 4, cr2, cr7, cr0, {1}
+7001086c:	31202955 			@ <UNDEFINED> instruction: 0x31202955
+70010870:	2e312e36 	mrccs	14, 1, r2, cr1, cr6, {1}
+70010874:	1e410030 	mcrne	0, 2, r0, cr1, cr0, {1}
+70010878:	61000000 	mrsvs	r0, (UNDEF: 0)
+7001087c:	69626165 	stmdbvs	r2!, {r0, r2, r5, r6, r8, sp, lr}^
+70010880:	00140100 	andseq	r0, r4, r0, lsl #2
+70010884:	37050000 	strcc	r0, [r5, -r0]
+70010888:	0600412d 	streq	r4, [r0], -sp, lsr #2
+7001088c:	0841070a 	stmdaeq	r1, {r1, r3, r8, r9, sl}^
+70010890:	44020901 	strmi	r0, [r2], #-2305	@ 0xfffff6ff
+70010894:	00304101 	eorseq	r4, r0, r1, lsl #2
+70010898:	65610000 	strbvs	r0, [r1, #-0]!
+7001089c:	00696261 	rsbeq	r6, r9, r1, ror #4
+700108a0:	00002601 	andeq	r2, r0, r1, lsl #12
+700108a4:	2d370500 	ldccs	5, cr0, [r7, #-0]
+700108a8:	0a060041 	beq	701909b4 <i.0+0x15f9b4>
+700108ac:	01084107 	tsteq	r8, r7, lsl #2
+700108b0:	04120209 	ldreq	r0, [r2], #-521	@ 0xfffffdf7
+700108b4:	01150114 	tsteq	r5, r4, lsl r1
+700108b8:	01180317 	tsteq	r8, r7, lsl r3
+700108bc:	011a0119 	tsteq	sl, r9, lsl r1
+700108c0:	0122021e 			@ <UNDEFINED> instruction: 0x0122021e
+700108c4:	30410144 	subcc	r0, r1, r4, asr #2
+700108c8:	61000000 	mrsvs	r0, (UNDEF: 0)
+700108cc:	69626165 	stmdbvs	r2!, {r0, r2, r5, r6, r8, sp, lr}^
+700108d0:	00260100 	eoreq	r0, r6, r0, lsl #2
+700108d4:	37050000 	strcc	r0, [r5, -r0]
+700108d8:	0600412d 	streq	r4, [r0], -sp, lsr #2
+700108dc:	0841070a 	stmdaeq	r1, {r1, r3, r8, r9, sl}^
+700108e0:	12020901 	andne	r0, r2, #16384	@ 0x4000
+700108e4:	15011404 	strne	r1, [r1, #-1028]	@ 0xfffffbfc
+700108e8:	18031701 	stmdane	r3, {r0, r8, r9, sl, ip}
+700108ec:	1a011901 	bne	70056cf8 <i.0+0x25cf8>
+700108f0:	22021e01 	andcs	r1, r2, #1, 28
+700108f4:	41014401 	tstmi	r1, r1, lsl #8
+700108f8:	00000030 	andeq	r0, r0, r0, lsr r0
+700108fc:	62616561 	rsbvs	r6, r1, #406847488	@ 0x18400000
+70010900:	26010069 	strcs	r0, [r1], -r9, rrx
+70010904:	05000000 	streq	r0, [r0, #-0]
+70010908:	00412d37 	subeq	r2, r1, r7, lsr sp
+7001090c:	41070a06 	tstmi	r7, r6, lsl #20
+70010910:	02090108 	andeq	r0, r9, #8, 2
+70010914:	01140412 	tsteq	r4, r2, lsl r4
+70010918:	03170115 	tsteq	r7, #1073741829	@ 0x40000005
+7001091c:	01190118 	tsteq	r9, r8, lsl r1
+70010920:	021e011a 	andseq	r0, lr, #-2147483642	@ 0x80000006
+70010924:	01440122 	cmpeq	r4, r2, lsr #2
+70010928:	00003041 	andeq	r3, r0, r1, asr #32
+7001092c:	61656100 	cmnvs	r5, r0, lsl #2
+70010930:	01006962 	tsteq	r0, r2, ror #18
+70010934:	00000026 	andeq	r0, r0, r6, lsr #32
+70010938:	412d3705 			@ <UNDEFINED> instruction: 0x412d3705
+7001093c:	070a0600 	streq	r0, [sl, -r0, lsl #12]
+70010940:	09010841 	stmdbeq	r1, {r0, r6, fp}
+70010944:	14041202 	strne	r1, [r4], #-514	@ 0xfffffdfe
+70010948:	17011501 	strne	r1, [r1, -r1, lsl #10]
+7001094c:	19011803 	stmdbne	r1, {r0, r1, fp, ip}
+70010950:	1e011a01 	vmlane.f32	s2, s2, s2
+70010954:	44012202 	strmi	r2, [r1], #-514	@ 0xfffffdfe
+70010958:	00304101 	eorseq	r4, r0, r1, lsl #2
+7001095c:	65610000 	strbvs	r0, [r1, #-0]!
+70010960:	00696261 	rsbeq	r6, r9, r1, ror #4
+70010964:	00002601 	andeq	r2, r0, r1, lsl #12
+70010968:	2d370500 	ldccs	5, cr0, [r7, #-0]
+7001096c:	0a060041 	beq	70190a78 <i.0+0x15fa78>
+70010970:	01084107 	tsteq	r8, r7, lsl #2
+70010974:	04120209 	ldreq	r0, [r2], #-521	@ 0xfffffdf7
+70010978:	01150114 	tsteq	r5, r4, lsl r1
+7001097c:	01180317 	tsteq	r8, r7, lsl r3
+70010980:	011a0119 	tsteq	sl, r9, lsl r1
+70010984:	0122021e 			@ <UNDEFINED> instruction: 0x0122021e
+70010988:	1e410144 	cdpne	1, 4, cr0, cr1, cr4, {2}
+7001098c:	61000000 	mrsvs	r0, (UNDEF: 0)
+70010990:	69626165 	stmdbvs	r2!, {r0, r2, r5, r6, r8, sp, lr}^
+70010994:	00140100 	andseq	r0, r4, r0, lsl #2
+70010998:	37050000 	strcc	r0, [r5, -r0]
+7001099c:	0600412d 	streq	r4, [r0], -sp, lsr #2
+700109a0:	0841070a 	stmdaeq	r1, {r1, r3, r8, r9, sl}^
+700109a4:	44020901 	strmi	r0, [r2], #-2305	@ 0xfffff6ff
+700109a8:	001e4101 	andseq	r4, lr, r1, lsl #2
+700109ac:	65610000 	strbvs	r0, [r1, #-0]!
+700109b0:	00696261 	rsbeq	r6, r9, r1, ror #4
+700109b4:	00001401 	andeq	r1, r0, r1, lsl #8
+700109b8:	2d370500 	ldccs	5, cr0, [r7, #-0]
+700109bc:	0a060041 	beq	70190ac8 <i.0+0x15fac8>
+700109c0:	01084107 	tsteq	r8, r7, lsl #2
+700109c4:	01440209 	cmpeq	r4, r9, lsl #4
+700109c8:	00001e41 	andeq	r1, r0, r1, asr #28
+700109cc:	61656100 	cmnvs	r5, r0, lsl #2
+700109d0:	01006962 	tsteq	r0, r2, ror #18
+700109d4:	00000014 	andeq	r0, r0, r4, lsl r0
+700109d8:	412d3705 			@ <UNDEFINED> instruction: 0x412d3705
+700109dc:	070a0600 	streq	r0, [sl, -r0, lsl #12]
+700109e0:	09010841 	stmdbeq	r1, {r0, r6, fp}
+700109e4:	41014402 	tstmi	r1, r2, lsl #8
+700109e8:	0000001e 	andeq	r0, r0, lr, lsl r0
+700109ec:	62616561 	rsbvs	r6, r1, #406847488	@ 0x18400000
+700109f0:	14010069 	strne	r0, [r1], #-105	@ 0xffffff97
+700109f4:	05000000 	streq	r0, [r0, #-0]
+700109f8:	00412d37 	subeq	r2, r1, r7, lsr sp
+700109fc:	41070a06 	tstmi	r7, r6, lsl #20
+70010a00:	02090108 	andeq	r0, r9, #8, 2
+70010a04:	30410144 	subcc	r0, r1, r4, asr #2
+70010a08:	61000000 	mrsvs	r0, (UNDEF: 0)
+70010a0c:	69626165 	stmdbvs	r2!, {r0, r2, r5, r6, r8, sp, lr}^
+70010a10:	00260100 	eoreq	r0, r6, r0, lsl #2
+70010a14:	37050000 	strcc	r0, [r5, -r0]
+70010a18:	0600412d 	streq	r4, [r0], -sp, lsr #2
+70010a1c:	0841070a 	stmdaeq	r1, {r1, r3, r8, r9, sl}^
+70010a20:	12020901 	andne	r0, r2, #16384	@ 0x4000
+70010a24:	15011404 	strne	r1, [r1, #-1028]	@ 0xfffffbfc
+70010a28:	18031701 	stmdane	r3, {r0, r8, r9, sl, ip}
+70010a2c:	1a011901 	bne	70056e38 <i.0+0x25e38>
+70010a30:	22021e01 	andcs	r1, r2, #1, 28
+70010a34:	Address 0x70010a34 is out of bounds.
+
+
+Disassembly of section .kernel:
+
+70030000 <UND_Handler>:
+70030000:	e304ae56 	tst	r4, #1376	@ 0x560
+70030004:	e340a049 	cmp	r0, #73	@ 0x49
+70030008:	e1b0f00e 	movs	pc, lr
+
+7003000c <SVC_Handler>:
+7003000c:	e305a643 	tst	r5, #70254592	@ 0x4300000
+70030010:	e340a053 	cmp	r0, #83	@ 0x53
+70030014:	e1b0f00e 	movs	pc, lr
+
+70030018 <PREF_Handler>:
+70030018:	e304a54d 	tst	r4, #322961408	@ 0x13400000
+7003001c:	e340a04d 	cmp	r0, #77	@ 0x4d
+70030020:	e25ef004 	subs	pc, lr, #4
+
+70030024 <ABT_Handler>:
+70030024:	e304a54d 	tst	r4, #322961408	@ 0x13400000
+70030028:	e340a04d 	cmp	r0, #77	@ 0x4d
+7003002c:	e25ef008 	subs	pc, lr, #8
+
+70030030 <IRQ_Handler>:
+70030030:	e24ee004 	sub	lr, lr, #4
+70030034:	e92d5fff 	push	{r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, sl, fp, ip, lr}
+70030038:	e1a0700d 	mov	r7, sp
+7003003c:	e14f8000 	mrs	r8, SPSR
+70030040:	e92d0180 	push	{r7, r8}
+70030044:	e1a0000d 	mov	r0, sp
+70030048:	eb000091 	bl	70030294 <handler_irq>
+
+7003004c <FIQ_Handler>:
+7003004c:	e25ef004 	subs	pc, lr, #4
+
+70030050 <MMU_Get_ID_MMFR0>:
+70030050:	e24dd008 	sub	sp, sp, #8
+70030054:	ee100f91 	mrc	15, 0, r0, cr0, cr1, {4}
+70030058:	e58d0004 	str	r0, [sp, #4]
+7003005c:	e59d0004 	ldr	r0, [sp, #4]
+70030060:	e28dd008 	add	sp, sp, #8
+70030064:	e12fff1e 	msr	SP_hyp, lr, lsl pc
+
+70030068 <MMU_Get_ID_MMFR1>:
+70030068:	e24dd008 	sub	sp, sp, #8
+7003006c:	ee100fb1 	mrc	15, 0, r0, cr0, cr1, {5}
+70030070:	e58d0004 	str	r0, [sp, #4]
+70030074:	e59d0004 	ldr	r0, [sp, #4]
+70030078:	e28dd008 	add	sp, sp, #8
+7003007c:	e12fff1e 	msr	SP_hyp, lr, lsl pc
+
+70030080 <MMU_Get_ID_MMFR2>:
+70030080:	e24dd008 	sub	sp, sp, #8
+70030084:	ee100fd1 	mrc	15, 0, r0, cr0, cr1, {6}
+70030088:	e58d0004 	str	r0, [sp, #4]
+7003008c:	e59d0004 	ldr	r0, [sp, #4]
+70030090:	e28dd008 	add	sp, sp, #8
+70030094:	e12fff1e 	msr	SP_hyp, lr, lsl pc
+
+70030098 <MMU_Get_ID_MMFR3>:
+70030098:	e24dd008 	sub	sp, sp, #8
+7003009c:	ee100ff1 	mrc	15, 0, r0, cr0, cr1, {7}
+700300a0:	e58d0004 	str	r0, [sp, #4]
+700300a4:	e59d0004 	ldr	r0, [sp, #4]
+700300a8:	e28dd008 	add	sp, sp, #8
+700300ac:	e12fff1e 	msr	SP_hyp, lr, lsl pc
+
+700300b0 <MMU_Get_TTBCR>:
+700300b0:	e24dd008 	sub	sp, sp, #8
+700300b4:	ee120f50 	mrc	15, 0, r0, cr2, cr0, {2}
+700300b8:	e58d0004 	str	r0, [sp, #4]
+700300bc:	e59d0004 	ldr	r0, [sp, #4]
+700300c0:	e28dd008 	add	sp, sp, #8
+700300c4:	e12fff1e 	msr	SP_hyp, lr, lsl pc
+
+700300c8 <MMU_Set_TTBCR>:
+700300c8:	e24dd008 	sub	sp, sp, #8
+700300cc:	e59d0004 	ldr	r0, [sp, #4]
+700300d0:	f57ff06f 			@ <UNDEFINED> instruction: 0xf57ff06f
+700300d4:	f57ff04f 			@ <UNDEFINED> instruction: 0xf57ff04f
+700300d8:	ee020f50 	mcr	15, 0, r0, cr2, cr0, {2}
+700300dc:	e28dd008 	add	sp, sp, #8
+700300e0:	e12fff1e 	msr	SP_hyp, lr, lsl pc
+
+700300e4 <MMU_Get_DACR>:
+700300e4:	e24dd008 	sub	sp, sp, #8
+700300e8:	ee130f10 	mrc	15, 0, r0, cr3, cr0, {0}
+700300ec:	e58d0004 	str	r0, [sp, #4]
+700300f0:	e59d0004 	ldr	r0, [sp, #4]
+700300f4:	e28dd008 	add	sp, sp, #8
+700300f8:	e12fff1e 	msr	SP_hyp, lr, lsl pc
+
+700300fc <MMU_Set_DACR>:
+700300fc:	e24dd008 	sub	sp, sp, #8
+70030100:	e59d0004 	ldr	r0, [sp, #4]
+70030104:	f57ff06f 			@ <UNDEFINED> instruction: 0xf57ff06f
+70030108:	f57ff04f 			@ <UNDEFINED> instruction: 0xf57ff04f
+7003010c:	ee030f10 	mcr	15, 0, r0, cr3, cr0, {0}
+70030110:	e28dd008 	add	sp, sp, #8
+70030114:	e12fff1e 	msr	SP_hyp, lr, lsl pc
+
+70030118 <MMU_Get_TTBR0>:
+70030118:	e24dd008 	sub	sp, sp, #8
+7003011c:	ee120f10 	mrc	15, 0, r0, cr2, cr0, {0}
+70030120:	e58d0004 	str	r0, [sp, #4]
+70030124:	e59d0004 	ldr	r0, [sp, #4]
+70030128:	e28dd008 	add	sp, sp, #8
+7003012c:	e12fff1e 	msr	SP_hyp, lr, lsl pc
+
+70030130 <MMU_Set_TTBR0>:
+70030130:	e24dd008 	sub	sp, sp, #8
+70030134:	e59d0004 	ldr	r0, [sp, #4]
+70030138:	f57ff06f 			@ <UNDEFINED> instruction: 0xf57ff06f
+7003013c:	f57ff04f 			@ <UNDEFINED> instruction: 0xf57ff04f
+70030140:	ee020f10 	mcr	15, 0, r0, cr2, cr0, {0}
+70030144:	e28dd008 	add	sp, sp, #8
+70030148:	e12fff1e 	msr	SP_hyp, lr, lsl pc
+
+7003014c <MMU_Get_TTBR1>:
+7003014c:	e24dd008 	sub	sp, sp, #8
+70030150:	ee120f30 	mrc	15, 0, r0, cr2, cr0, {1}
+70030154:	e58d0004 	str	r0, [sp, #4]
+70030158:	e59d0004 	ldr	r0, [sp, #4]
+7003015c:	e28dd008 	add	sp, sp, #8
+70030160:	e12fff1e 	msr	SP_hyp, lr, lsl pc
+
+70030164 <MMU_Set_TTBR1>:
+70030164:	e24dd008 	sub	sp, sp, #8
+70030168:	e59d0004 	ldr	r0, [sp, #4]
+7003016c:	f57ff06f 			@ <UNDEFINED> instruction: 0xf57ff06f
+70030170:	f57ff04f 			@ <UNDEFINED> instruction: 0xf57ff04f
+70030174:	ee020f30 	mcr	15, 0, r0, cr2, cr0, {1}
+70030178:	e28dd008 	add	sp, sp, #8
+7003017c:	e12fff1e 	msr	SP_hyp, lr, lsl pc
+
+70030180 <MMU_Get_SCTLR>:
+70030180:	e24dd008 	sub	sp, sp, #8
+70030184:	ee110f10 	mrc	15, 0, r0, cr1, cr0, {0}
+70030188:	e58d0004 	str	r0, [sp, #4]
+7003018c:	e59d0004 	ldr	r0, [sp, #4]
+70030190:	e28dd008 	add	sp, sp, #8
+70030194:	e12fff1e 	msr	SP_hyp, lr, lsl pc
+
+70030198 <MMU_Set_SCTLR>:
+70030198:	e24dd008 	sub	sp, sp, #8
+7003019c:	e59d0004 	ldr	r0, [sp, #4]
+700301a0:	f57ff06f 			@ <UNDEFINED> instruction: 0xf57ff06f
+700301a4:	f57ff04f 			@ <UNDEFINED> instruction: 0xf57ff04f
+700301a8:	ee010f10 	mcr	15, 0, r0, cr1, cr0, {0}
+700301ac:	e28dd008 	add	sp, sp, #8
+700301b0:	e12fff1e 	msr	SP_hyp, lr, lsl pc
+
+700301b4 <MMU_Get_VBAR>:
+700301b4:	e24dd008 	sub	sp, sp, #8
+700301b8:	ee1c0f10 	mrc	15, 0, r0, cr12, cr0, {0}
+700301bc:	e58d0004 	str	r0, [sp, #4]
+700301c0:	e59d0004 	ldr	r0, [sp, #4]
+700301c4:	e28dd008 	add	sp, sp, #8
+700301c8:	e12fff1e 	msr	SP_hyp, lr, lsl pc
+
+700301cc <MMU_Set_VBAR>:
+700301cc:	e24dd008 	sub	sp, sp, #8
+700301d0:	e59d0004 	ldr	r0, [sp, #4]
+700301d4:	ee0c0f10 	mcr	15, 0, r0, cr12, cr0, {0}
+700301d8:	e28dd008 	add	sp, sp, #8
+700301dc:	e12fff1e 	msr	SP_hyp, lr, lsl pc
+
+700301e0 <MMU_Get_FirstLevelTranslationTable_PhysicalAddress>:
+700301e0:	e24dd008 	sub	sp, sp, #8
+700301e4:	ee120f50 	mrc	15, 0, r0, cr2, cr0, {2}
+700301e8:	e58d0004 	str	r0, [sp, #4]
+700301ec:	e5dd3004 	ldrb	r3, [sp, #4]
+700301f0:	e2133007 	ands	r3, r3, #7
+700301f4:	ee120f10 	mrc	15, 0, r0, cr2, cr0, {0}
+700301f8:	e58d0004 	str	r0, [sp, #4]
+700301fc:	e59d0004 	ldr	r0, [sp, #4]
+70030200:	13a00000 	movne	r0, #0
+70030204:	07cd001f 			@ <UNDEFINED> instruction: 0x07cd001f
+70030208:	e28dd008 	add	sp, sp, #8
+7003020c:	e12fff1e 	msr	SP_hyp, lr, lsl pc
+
+70030210 <MMU_Set_FirstLevelTranslationTable_PhysicalAddress>:
+70030210:	e24dd008 	sub	sp, sp, #8
+70030214:	ee120f50 	mrc	15, 0, r0, cr2, cr0, {2}
+70030218:	e58d0004 	str	r0, [sp, #4]
+7003021c:	e5dd3004 	ldrb	r3, [sp, #4]
+70030220:	e2133007 	ands	r3, r3, #7
+70030224:	ee120f10 	mrc	15, 0, r0, cr2, cr0, {0}
+70030228:	1a000003 	bne	7003023c <MMU_Set_FirstLevelTranslationTable_PhysicalAddress+0x2c>
+7003022c:	e59d0004 	ldr	r0, [sp, #4]
+70030230:	f57ff06f 			@ <UNDEFINED> instruction: 0xf57ff06f
+70030234:	f57ff04f 			@ <UNDEFINED> instruction: 0xf57ff04f
+70030238:	ee020f10 	mcr	15, 0, r0, cr2, cr0, {0}
+7003023c:	e28dd008 	add	sp, sp, #8
+70030240:	e12fff1e 	msr	SP_hyp, lr, lsl pc
+
+70030244 <MMU_Enable_AccessFlag>:
+70030244:	e24dd008 	sub	sp, sp, #8
+70030248:	ee110f10 	mrc	15, 0, r0, cr1, cr0, {0}
+7003024c:	e59d0004 	ldr	r0, [sp, #4]
+70030250:	f57ff06f 			@ <UNDEFINED> instruction: 0xf57ff06f
+70030254:	f57ff04f 			@ <UNDEFINED> instruction: 0xf57ff04f
+70030258:	ee010f10 	mcr	15, 0, r0, cr1, cr0, {0}
+7003025c:	e28dd008 	add	sp, sp, #8
+70030260:	e12fff1e 	msr	SP_hyp, lr, lsl pc
+
+70030264 <MMU_Enable>:
+70030264:	e24dd008 	sub	sp, sp, #8
+70030268:	ee110f10 	mrc	15, 0, r0, cr1, cr0, {0}
+7003026c:	e59d0004 	ldr	r0, [sp, #4]
+70030270:	f57ff06f 			@ <UNDEFINED> instruction: 0xf57ff06f
+70030274:	f57ff04f 			@ <UNDEFINED> instruction: 0xf57ff04f
+70030278:	ee010f10 	mcr	15, 0, r0, cr1, cr0, {0}
+7003027c:	e28dd008 	add	sp, sp, #8
+70030280:	e12fff1e 	msr	SP_hyp, lr, lsl pc
+
+70030284 <MMU_Invalidate_TLB>:
+70030284:	ee080f16 	mcr	15, 0, r0, cr8, cr6, {0}
+70030288:	ee080f15 	mcr	15, 0, r0, cr8, cr5, {0}
+7003028c:	ee080f17 	mcr	15, 0, r0, cr8, cr7, {0}
+70030290:	e12fff1e 	msr	SP_hyp, lr, lsl pc
+
+70030294 <handler_irq>:
+70030294:	e3a0341e 	mov	r3, #503316480	@ 0x1e000000
+70030298:	e593200c 	ldr	r2, [r3, #12]
+7003029c:	e3520024 	cmp	r2, #36	@ 0x24
+700302a0:	112fff1e 	msrne	SP_hyp, lr, lsl pc
+700302a4:	e3a01a01 	mov	r1, #4096	@ 0x1000
+700302a8:	e3010000 	tst	r1, #0
+700302ac:	e3411001 	cmp	r1, #1
+700302b0:	e3470003 	cmp	r7, #3
+700302b4:	e3a0c001 	mov	ip, #1
+700302b8:	e581c00c 	str	ip, [r1, #12]
+700302bc:	e5901000 	ldr	r1, [r0]
+700302c0:	e351000a 	cmp	r1, #10
+700302c4:	03a03000 	moveq	r3, #0
+700302c8:	05803000 	streq	r3, [r0]
+700302cc:	0a000011 	beq	70030318 <handler_irq+0x84>
+700302d0:	e2811001 	add	r1, r1, #1
+700302d4:	e5801000 	str	r1, [r0]
+700302d8:	e3510001 	cmp	r1, #1
+700302dc:	0a000007 	beq	70030300 <handler_irq+0x6c>
+700302e0:	e3510002 	cmp	r1, #2
+700302e4:	1a00000b 	bne	70030318 <handler_irq+0x84>
+700302e8:	e59f0048 	ldr	r0, [pc, #72]	@ 70030338 <handler_irq+0xa4>
+700302ec:	ee020f10 	mcr	15, 0, r0, cr2, cr0, {0}
+700302f0:	e59f0044 	ldr	r0, [pc, #68]	@ 7003033c <handler_irq+0xa8>
+700302f4:	ee030f10 	mcr	15, 0, r0, cr3, cr0, {0}
+700302f8:	e5832010 	str	r2, [r3, #16]
+700302fc:	ea3c3f4d 	b	70f40038 <t2_stack_init>
+70030300:	e59f0038 	ldr	r0, [pc, #56]	@ 70030340 <handler_irq+0xac>
+70030304:	ee020f10 	mcr	15, 0, r0, cr2, cr0, {0}
+70030308:	e59f002c 	ldr	r0, [pc, #44]	@ 7003033c <handler_irq+0xa8>
+7003030c:	ee030f10 	mcr	15, 0, r0, cr3, cr0, {0}
+70030310:	e5832010 	str	r2, [r3, #16]
+70030314:	ea3c7f46 	b	70f50034 <t1_stack_init>
+70030318:	e59f0024 	ldr	r0, [pc, #36]	@ 70030344 <handler_irq+0xb0>
+7003031c:	ee020f10 	mcr	15, 0, r0, cr2, cr0, {0}
+70030320:	e59f0014 	ldr	r0, [pc, #20]	@ 7003033c <handler_irq+0xa8>
+70030324:	ee030f10 	mcr	15, 0, r0, cr3, cr0, {0}
+70030328:	e3a0341e 	mov	r3, #503316480	@ 0x1e000000
+7003032c:	e3a02024 	mov	r2, #36	@ 0x24
+70030330:	e5832010 	str	r2, [r3, #16]
+70030334:	ea3cbf33 	b	70f60008 <kernel_stack_init>
+70030338:	70c30000 	sbcvc	r0, r3, r0
+7003033c:	55555555 	ldrbpl	r5, [r5, #-1365]	@ 0xfffffaab
+70030340:	70830000 	addvc	r0, r3, r0
+70030344:	70430000 	subvc	r0, r3, r0
+
+Disassembly of section .kernel_data:
+
+70031000 <i.0>:
+70031000:	00000000 	andeq	r0, r0, r0
+
+Disassembly of section .txt_tarea_1:
+
+70f50000 <main_T1>:
+70f50000:	e59f0070 	ldr	r0, [pc, #112]	@ 70f50078 <t1_stack_init+0x44>
+70f50004:	e59f1070 	ldr	r1, [pc, #112]	@ 70f5007c <t1_stack_init+0x48>
+70f50008:	e59f206c 	ldr	r2, [pc, #108]	@ 70f5007c <t1_stack_init+0x48>
+70f5000c:	e2822a01 	add	r2, r2, #4096	@ 0x1000
+
+70f50010 <tarea1_loop>:
+70f50010:	e4915000 	ldr	r5, [r1], #0
+70f50014:	e4810000 	str	r0, [r1], #0
+70f50018:	e4913000 	ldr	r3, [r1], #0
+70f5001c:	e4815004 	str	r5, [r1], #4
+70f50020:	e1510002 	cmp	r1, r2
+70f50024:	1afffff9 	bne	70f50010 <tarea1_loop>
+70f50028:	e2844001 	add	r4, r4, #1
+70f5002c:	e320f003 	msr	CPSR_, #3
+70f50030:	eafffff2 	b	70f50000 <main_T1>
+
+70f50034 <t1_stack_init>:
+70f50034:	e321f0d1 	msr	CPSR_c, #209	@ 0xd1
+70f50038:	e59fd040 	ldr	sp, [pc, #64]	@ 70f50080 <t1_stack_init+0x4c>
+70f5003c:	e321f0df 	msr	CPSR_c, #223	@ 0xdf
+70f50040:	e59fd03c 	ldr	sp, [pc, #60]	@ 70f50084 <t1_stack_init+0x50>
+70f50044:	e321f0d7 	msr	CPSR_c, #215	@ 0xd7
+70f50048:	e59fd038 	ldr	sp, [pc, #56]	@ 70f50088 <t1_stack_init+0x54>
+70f5004c:	e321f0db 	msr	CPSR_c, #219	@ 0xdb
+70f50050:	e59fd034 	ldr	sp, [pc, #52]	@ 70f5008c <t1_stack_init+0x58>
+70f50054:	e321f0d3 	msr	CPSR_c, #211	@ 0xd3
+70f50058:	e59fd030 	ldr	sp, [pc, #48]	@ 70f50090 <t1_stack_init+0x5c>
+70f5005c:	e321f0d2 	msr	CPSR_c, #210	@ 0xd2
+70f50060:	e59fd02c 	ldr	sp, [pc, #44]	@ 70f50094 <t1_stack_init+0x60>
+70f50064:	e24dd040 	sub	sp, sp, #64	@ 0x40
+70f50068:	e8bd0180 	pop	{r7, r8}
+70f5006c:	e1a0d007 	mov	sp, r7
+70f50070:	e169f008 	msr	SPSR_fc, r8
+70f50074:	e8fd9fff 	ldm	sp!, {r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, sl, fp, ip, pc}^
+70f50078:	55aa55aa 	strpl	r5, [sl, #1450]!	@ 0x5aa
+70f5007c:	70a00000 	adcvc	r0, r0, r0
+70f50080:	70f52100 	rscsvc	r2, r5, r0, lsl #2
+70f50084:	70f53280 	rscsvc	r3, r5, r0, lsl #5
+70f50088:	70f52200 	rscsvc	r2, r5, r0, lsl #4
+70f5008c:	70f52280 	rscsvc	r2, r5, r0, lsl #5
+70f50090:	70f52180 	rscsvc	r2, r5, r0, lsl #3
+70f50094:	70f52080 	rscsvc	r2, r5, r0, lsl #1
+
+Disassembly of section .txt_tarea_2:
+
+70f40000 <main_T2>:
+70f40000:	e59f1074 	ldr	r1, [pc, #116]	@ 70f4007c <t2_stack_init+0x44>
+70f40004:	e59f2070 	ldr	r2, [pc, #112]	@ 70f4007c <t2_stack_init+0x44>
+70f40008:	e2822a01 	add	r2, r2, #4096	@ 0x1000
+
+70f4000c <tarea2_loop>:
+70f4000c:	e4910000 	ldr	r0, [r1], #0
+70f40010:	e3e03000 	mvn	r3, #0
+70f40014:	e0300003 	eors	r0, r0, r3
+70f40018:	e4810000 	str	r0, [r1], #0
+70f4001c:	e4913000 	ldr	r3, [r1], #0
+70f40020:	e2811004 	add	r1, r1, #4
+70f40024:	e1510002 	cmp	r1, r2
+70f40028:	1afffff7 	bne	70f4000c <tarea2_loop>
+70f4002c:	e2844001 	add	r4, r4, #1
+70f40030:	e320f003 	msr	CPSR_, #3
+70f40034:	eafffff1 	b	70f40000 <main_T2>
+
+70f40038 <t2_stack_init>:
+70f40038:	e321f0d1 	msr	CPSR_c, #209	@ 0xd1
+70f4003c:	e59fd03c 	ldr	sp, [pc, #60]	@ 70f40080 <t2_stack_init+0x48>
+70f40040:	e321f0df 	msr	CPSR_c, #223	@ 0xdf
+70f40044:	e59fd038 	ldr	sp, [pc, #56]	@ 70f40084 <t2_stack_init+0x4c>
+70f40048:	e321f0d7 	msr	CPSR_c, #215	@ 0xd7
+70f4004c:	e59fd034 	ldr	sp, [pc, #52]	@ 70f40088 <t2_stack_init+0x50>
+70f40050:	e321f0db 	msr	CPSR_c, #219	@ 0xdb
+70f40054:	e59fd030 	ldr	sp, [pc, #48]	@ 70f4008c <t2_stack_init+0x54>
+70f40058:	e321f0d3 	msr	CPSR_c, #211	@ 0xd3
+70f4005c:	e59fd02c 	ldr	sp, [pc, #44]	@ 70f40090 <t2_stack_init+0x58>
+70f40060:	e321f0d2 	msr	CPSR_c, #210	@ 0xd2
+70f40064:	e59fd028 	ldr	sp, [pc, #40]	@ 70f40094 <t2_stack_init+0x5c>
+70f40068:	e24dd040 	sub	sp, sp, #64	@ 0x40
+70f4006c:	e8bd0180 	pop	{r7, r8}
+70f40070:	e1a0d007 	mov	sp, r7
+70f40074:	e169f008 	msr	SPSR_fc, r8
+70f40078:	e8fd9fff 	ldm	sp!, {r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, sl, fp, ip, pc}^
+70f4007c:	70a10000 	adcvc	r0, r1, r0
+70f40080:	70f42100 	rscsvc	r2, r4, r0, lsl #2
+70f40084:	70f43280 	rscsvc	r3, r4, r0, lsl #5
+70f40088:	70f42200 	rscsvc	r2, r4, r0, lsl #4
+70f4008c:	70f42280 	rscsvc	r2, r4, r0, lsl #5
+70f40090:	70f42180 	rscsvc	r2, r4, r0, lsl #3
+70f40094:	70f42080 	rscsvc	r2, r4, r0, lsl #1
+
+Disassembly of section .txt_tarea_idle:
+
+70f60000 <IDLE>:
+70f60000:	e320f003 	msr	CPSR_, #3
+70f60004:	eafffffd 	b	70f60000 <IDLE>
+
+70f60008 <kernel_stack_init>:
+70f60008:	e321f0d1 	msr	CPSR_c, #209	@ 0xd1
+70f6000c:	e59fd038 	ldr	sp, [pc, #56]	@ 70f6004c <kernel_stack_init+0x44>
+70f60010:	e321f0df 	msr	CPSR_c, #223	@ 0xdf
+70f60014:	e59fd034 	ldr	sp, [pc, #52]	@ 70f60050 <kernel_stack_init+0x48>
+70f60018:	e321f0d7 	msr	CPSR_c, #215	@ 0xd7
+70f6001c:	e59fd030 	ldr	sp, [pc, #48]	@ 70f60054 <kernel_stack_init+0x4c>
+70f60020:	e321f0db 	msr	CPSR_c, #219	@ 0xdb
+70f60024:	e59fd02c 	ldr	sp, [pc, #44]	@ 70f60058 <kernel_stack_init+0x50>
+70f60028:	e321f0d3 	msr	CPSR_c, #211	@ 0xd3
+70f6002c:	e59fd028 	ldr	sp, [pc, #40]	@ 70f6005c <kernel_stack_init+0x54>
+70f60030:	e321f0d2 	msr	CPSR_c, #210	@ 0xd2
+70f60034:	e59fd024 	ldr	sp, [pc, #36]	@ 70f60060 <kernel_stack_init+0x58>
+70f60038:	e24dd040 	sub	sp, sp, #64	@ 0x40
+70f6003c:	e8bd0180 	pop	{r7, r8}
+70f60040:	e1a0d007 	mov	sp, r7
+70f60044:	e169f008 	msr	SPSR_fc, r8
+70f60048:	e8fd9fff 	ldm	sp!, {r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, sl, fp, ip, pc}^
+70f6004c:	70020100 	andvc	r0, r2, r0, lsl #2
+70f60050:	70021280 	andvc	r1, r2, r0, lsl #5
+70f60054:	70020200 	andvc	r0, r2, r0, lsl #4
+70f60058:	70020280 	andvc	r0, r2, r0, lsl #5
+70f6005c:	70020180 	andvc	r0, r2, r0, lsl #3
+70f60060:	70020080 	andvc	r0, r2, r0, lsl #1

@@ -105,12 +105,12 @@ This project was developed as part of an advanced university-level course on **O
 │   └── timer.h                 # Timer driver interface
 │
 ├── src/
-│   ├── startup.s               # CPU & stack initialization
-│   ├── reset.s                 # Reset entry point
-│   ├── reset_vector.s          # ARM exception vector table
-│   ├── exception_handler.s     # Exception/IRQ handlers (ASM)
-│   ├── low_level_cpu_access.s  # CP15 coprocessor wrappers (ASM)
-│   ├── tareas.s                # Task definitions (ASM)
+│   ├── startup.S               # CPU & stack initialization
+│   ├── reset.S                 # Reset entry point
+│   ├── reset_vector.S          # ARM exception vector table
+│   ├── exception_handler.S     # Exception/IRQ handlers (ASM)
+│   ├── low_level_cpu_access.S  # CP15 coprocessor wrappers (ASM)
+│   ├── tareas.S                # Task definitions (ASM)
 │   ├── gic.c                   # GIC driver
 │   ├── timer.c                 # Timer driver
 │   ├── handler_irq.c           # IRQ dispatcher / scheduler
@@ -127,10 +127,10 @@ This project was developed as part of an advanced university-level course on **O
 
 ## Core Components
 
-### Boot Sequence (`startup.s`, `reset.s`, `reset_vector.s`)
+### Boot Sequence (`startup.S`, `reset.S`, `reset_vector.S`)
 Handles full CPU initialization from power-on: sets processor mode, initializes stacks for all ARM privilege modes, clears BSS, relocates sections, configures the MMU, and enables interrupts before jumping to the main kernel loop.
 
-### Exception Handling (`exception_handler.s`)
+### Exception Handling (`exception_handler.S`)
 Implements the complete ARM exception vector table. The IRQ handler saves all CPU registers and SPSR onto the IRQ stack, then dispatches to the C-level `handler_irq()` function. On return, the saved context is restored and execution resumes via `SUBS PC, LR, #4`.
 
 ### Interrupt Controller (`gic.c`)
@@ -142,7 +142,7 @@ Implements a round-robin scheduler triggered by the hardware timer. On each inte
 ### MMU & Virtual Memory (`mmu_tools_.c`, `paginacion.c`)
 Provides C wrappers for ARM CP15 coprocessor registers (TTBR0, DACR, SCTLR). The `MMU_NewPage()` function constructs first-level page table entries. TLB invalidation is performed on every address space switch.
 
-### Tasks (`tareas.s`)
+### Tasks (`tareas.S`)
 Three tasks are defined in assembly and placed into dedicated linker sections (`.tarea_1_txt`, `.tarea_2_txt`, `.idle_txt`). Each task runs in its own virtual address space.
 
 ### Linker Script (`td3_memmap.ld`)
@@ -159,7 +159,7 @@ For example, Task 1's code is linked at `TAREA_1_TXT_VMA = 0x70F50000` but physi
  
 Per-task translation tables (`SYSTABLES_TAREA_*`) are placed at their own LMA (`0x50020000`, `0x50820000`, `0x50C20000`) so that each task's page table occupies a separate 4 MB-aligned physical region — a requirement of the ARM TTBR0 base address alignment constraint.
  
-Each task also has its own independently-sized stack, with dedicated regions for IRQ, FIQ, SVC, ABT, UND, and SYS modes. Stack top symbols (`tarea1_irq_stack_top`, etc.) are exported from the linker script and consumed directly in `startup.s` to initialize the SP register for each ARM mode.
+Each task also has its own independently-sized stack, with dedicated regions for IRQ, FIQ, SVC, ABT, UND, and SYS modes. Stack top symbols (`tarea1_irq_stack_top`, etc.) are exported from the linker script and consumed directly in `startup.S` to initialize the SP register for each ARM mode.
 
 ---
 

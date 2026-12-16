@@ -116,7 +116,7 @@ clear_bss:
 
     CMP R0, R1
     BEQ table_copy
-    LDR R2, [R0], #4
+    STR R2, [R0], #4
     B clear_bss
 
 /*Inicializo la tabla de interrupciones */
@@ -256,7 +256,7 @@ code_cpy:
 
 clear_tables:
 
-    LDR R0, [R1], #4
+    STR R0, [R1], #4
     CMP R1, R2
     BNE clear_tables
 
